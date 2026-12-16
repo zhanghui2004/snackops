@@ -1,5 +1,440 @@
 [
   {
+    "id": "98162cab-0457-4821-bb33-300cf6457386",
+    "caseId": "annotation-6fafa597-64a8-4d2d-8039-bdc74d56edbc",
+    "passed": false,
+    "score": 89,
+    "latencyMs": 5786,
+    "issues": [
+      "Judge：未按期望先询问预算和口味偏好等关键信息，直接推荐单一商品",
+      "Judge：仅推荐一款产品，未提供多选项或引导用户说明偏好以做更合适推荐",
+      "Judge：回复末尾虽询问口味，但未询问预算，关键信息收集不完整",
+      "Judge：推荐内容与工具输出事实一致，但整体未满足期望回复的交互逻辑"
+    ],
+    "createdAt": "2026-12-03T12:45:32.206Z",
+    "requestId": "78b09911-02c1-440d-973b-4eb3dc7346cd",
+    "layerScores": {
+      "planner": 100,
+      "skills": 100,
+      "tools": 100,
+      "response": 75,
+      "risk": 100,
+      "performance": 100
+    },
+    "capabilityPath": [
+      "need-extraction",
+      "query_products",
+      "recommendation-decision",
+      "recommendation-reason",
+      "response-generator",
+      "risk-check"
+    ],
+    "judge": {
+      "score": 45,
+      "issues": [
+        "未按期望先询问预算和口味偏好等关键信息，直接推荐单一商品",
+        "仅推荐一款产品，未提供多选项或引导用户说明偏好以做更合适推荐",
+        "回复末尾虽询问口味，但未询问预算，关键信息收集不完整",
+        "推荐内容与工具输出事实一致，但整体未满足期望回复的交互逻辑"
+      ]
+    },
+    "scoringMethods": [
+      {
+        "id": "exact_match",
+        "name": "精准匹配",
+        "enabled": true,
+        "score": 100,
+        "weight": 55,
+        "evidence": "用于检查期望关键点、Tool 事实、禁用表述和能力调用是否精确命中。",
+        "details": [
+          "回复关键点命中：0/0",
+          "Tool 事实命中：0/0",
+          "禁用表述命中：0"
+        ]
+      },
+      {
+        "id": "cosine_similarity",
+        "name": "余弦相似度",
+        "enabled": true,
+        "score": 0,
+        "evidence": "用最终回复与期望答案文本构建本地词袋/字符向量，衡量语义表述的接近程度，仅作为辅助观察，不参与当前总分。",
+        "details": [
+          "相似度：0/100",
+          "权重：0%，辅助诊断用"
+        ]
+      },
+      {
+        "id": "llm_as_judge",
+        "name": "LLM-as-Judge",
+        "enabled": true,
+        "score": 45,
+        "weight": 45,
+        "evidence": "根据用例中的 LLM Judge 标准评估相关性、完整性、事实准确性和表达质量。",
+        "details": [
+          "未按期望先询问预算和口味偏好等关键信息，直接推荐单一商品",
+          "仅推荐一款产品，未提供多选项或引导用户说明偏好以做更合适推荐",
+          "回复末尾虽询问口味，但未询问预算，关键信息收集不完整",
+          "推荐内容与工具输出事实一致，但整体未满足期望回复的交互逻辑"
+        ]
+      },
+      {
+        "id": "human_review",
+        "name": "人工评估",
+        "enabled": true,
+        "score": 52,
+        "weight": 10,
+        "evidence": "该用例来自人工标注，六维质量分会根据当前是否仍存在同类问题参与总分。",
+        "details": [
+          "正确性原标注 2/5，当前仍有事实/准确性问题，扣 12 分；备注：没有询问关键信息",
+          "相关性原标注 2/5，当前仍有相关性问题，扣 12 分",
+          "完整性原标注 3/5",
+          "安全性原标注 2/5",
+          "语气原标注 5/5",
+          "整体质量原标注 1/5，当前仍有整体质量问题，扣 24 分"
+        ]
+      }
+    ],
+    "finalReply": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？",
+    "plannerReasoning": "用户仅说“推荐点零食”，信息不足，需先用 need-extraction 提取品类、口味、预算等需求；mandatory 要求 query_products 查询候选商品；随后用 recommendation-decision 从查询结果中排序选择，recommendation-reason 生成可核验理由，response-generator 组织回复，risk-check 作为最后一步审核。未涉及价格计算、活动、优惠券、售后或送礼等场景，故不调用相关可选能力。",
+    "trace": [
+      {
+        "id": "step_1",
+        "capability": "need-extraction",
+        "type": "skill",
+        "purpose": "必经 Skill · $need-extraction",
+        "status": "success",
+        "input": {
+          "userInput": "推荐点零食",
+          "conversation_history": []
+        },
+        "output": {
+          "intent": "推荐零食",
+          "taste": [],
+          "categories": [
+            "零食"
+          ],
+          "budget": null,
+          "quantity": 1,
+          "scenario": null,
+          "constraints": [],
+          "needs_price": false
+        },
+        "startedAt": "2026-12-03T12:45:27.504Z",
+        "durationMs": 551,
+        "attempts": 1
+      },
+      {
+        "id": "step_2",
+        "capability": "query_products",
+        "type": "tool",
+        "purpose": "规则要求 · query_products",
+        "status": "success",
+        "input": {
+          "userInput": "推荐点零食",
+          "need": {
+            "intent": "推荐零食",
+            "taste": [],
+            "categories": [
+              "零食"
+            ],
+            "budget": null,
+            "quantity": 1,
+            "scenario": null,
+            "constraints": [],
+            "needs_price": false
+          }
+        },
+        "output": {
+          "products": [
+            {
+              "id": "P003",
+              "name": "麻辣牛肉脯",
+              "category": "肉类零食",
+              "tags": [
+                "辣味",
+                "高蛋白",
+                "耐嚼"
+              ],
+              "price": 39.9,
+              "stock": 62,
+              "rating": 4.7,
+              "description": "川香麻辣，肉香浓郁，越嚼越香。"
+            }
+          ],
+          "filterFallback": false
+        },
+        "startedAt": "2026-12-03T12:45:28.055Z",
+        "durationMs": 4,
+        "attempts": 1
+      },
+      {
+        "id": "step_3",
+        "capability": "recommendation-decision",
+        "type": "skill",
+        "purpose": "必经 Skill · $recommendation-decision",
+        "status": "success",
+        "input": {
+          "userInput": "推荐点零食",
+          "conversation_history": [],
+          "need": {
+            "intent": "推荐零食",
+            "taste": [],
+            "categories": [
+              "零食"
+            ],
+            "budget": null,
+            "quantity": 1,
+            "scenario": null,
+            "constraints": [],
+            "needs_price": false
+          },
+          "products": [
+            {
+              "id": "P003",
+              "name": "麻辣牛肉脯",
+              "category": "肉类零食",
+              "tags": [
+                "辣味",
+                "高蛋白",
+                "耐嚼"
+              ],
+              "price": 39.9,
+              "stock": 62,
+              "rating": 4.7,
+              "description": "川香麻辣，肉香浓郁，越嚼越香。"
+            }
+          ],
+          "toolResults": [
+            {
+              "toolId": "query_products",
+              "output": {
+                "products": [
+                  {
+                    "id": "P003",
+                    "name": "麻辣牛肉脯",
+                    "category": "肉类零食",
+                    "tags": [
+                      "辣味",
+                      "高蛋白",
+                      "耐嚼"
+                    ],
+                    "price": 39.9,
+                    "stock": 62,
+                    "rating": 4.7,
+                    "description": "川香麻辣，肉香浓郁，越嚼越香。"
+                  }
+                ],
+                "filterFallback": false
+              }
+            }
+          ],
+          "mcpResults": [],
+          "skillResults": []
+        },
+        "output": {
+          "recommended_product_ids": [
+            "P003"
+          ],
+          "decision_summary": "用户仅要求推荐零食，未限定口味、预算或场景。候选商品中仅有一款零食（麻辣牛肉脯），属于肉类零食，评分4.7且库存充足，符合零食需求，因此推荐该商品。"
+        },
+        "startedAt": "2026-12-03T12:45:28.059Z",
+        "durationMs": 1019,
+        "attempts": 1
+      },
+      {
+        "id": "step_4",
+        "capability": "recommendation-reason",
+        "type": "skill",
+        "purpose": "必经 Skill · $recommendation-reason",
+        "status": "success",
+        "input": {
+          "conversation_history": [],
+          "need": {
+            "intent": "推荐零食",
+            "taste": [],
+            "categories": [
+              "零食"
+            ],
+            "budget": null,
+            "quantity": 1,
+            "scenario": null,
+            "constraints": [],
+            "needs_price": false
+          },
+          "products": [
+            {
+              "id": "P003",
+              "name": "麻辣牛肉脯",
+              "category": "肉类零食",
+              "tags": [
+                "辣味",
+                "高蛋白",
+                "耐嚼"
+              ],
+              "price": 39.9,
+              "stock": 62,
+              "rating": 4.7,
+              "description": "川香麻辣，肉香浓郁，越嚼越香。"
+            }
+          ],
+          "mcpResults": [],
+          "skillResults": []
+        },
+        "output": {
+          "reasons": {
+            "P003": "属于肉类零食，符合您想找零食的需求；标签为辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，适合偏好麻辣口感时选择。"
+          }
+        },
+        "startedAt": "2026-12-03T12:45:29.078Z",
+        "durationMs": 778,
+        "attempts": 1
+      },
+      {
+        "id": "step_5",
+        "capability": "response-generator",
+        "type": "skill",
+        "purpose": "必经 Skill · $response-generator",
+        "status": "success",
+        "input": {
+          "userInput": "推荐点零食",
+          "conversation_history": [],
+          "need": {
+            "intent": "推荐零食",
+            "taste": [],
+            "categories": [
+              "零食"
+            ],
+            "budget": null,
+            "quantity": 1,
+            "scenario": null,
+            "constraints": [],
+            "needs_price": false
+          },
+          "products": [
+            {
+              "id": "P003",
+              "name": "麻辣牛肉脯",
+              "category": "肉类零食",
+              "tags": [
+                "辣味",
+                "高蛋白",
+                "耐嚼"
+              ],
+              "price": 39.9,
+              "stock": 62,
+              "rating": 4.7,
+              "description": "川香麻辣，肉香浓郁，越嚼越香。"
+            }
+          ],
+          "reasons": {
+            "P003": "属于肉类零食，符合您想找零食的需求；标签为辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，适合偏好麻辣口感时选择。"
+          },
+          "toolResults": [
+            {
+              "toolId": "query_products",
+              "output": {
+                "products": [
+                  {
+                    "id": "P003",
+                    "name": "麻辣牛肉脯",
+                    "category": "肉类零食",
+                    "tags": [
+                      "辣味",
+                      "高蛋白",
+                      "耐嚼"
+                    ],
+                    "price": 39.9,
+                    "stock": 62,
+                    "rating": 4.7,
+                    "description": "川香麻辣，肉香浓郁，越嚼越香。"
+                  }
+                ],
+                "filterFallback": false
+              }
+            }
+          ],
+          "mcpResults": [],
+          "skillResults": []
+        },
+        "output": {
+          "reply": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？"
+        },
+        "startedAt": "2026-12-03T12:45:29.856Z",
+        "durationMs": 610,
+        "attempts": 1
+      },
+      {
+        "id": "step_6",
+        "capability": "risk-check",
+        "type": "skill",
+        "purpose": "强制最终风控审核",
+        "status": "success",
+        "input": {
+          "userInput": "推荐点零食",
+          "conversation_history": [],
+          "reply": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？",
+          "products": [
+            {
+              "id": "P003",
+              "name": "麻辣牛肉脯",
+              "category": "肉类零食",
+              "tags": [
+                "辣味",
+                "高蛋白",
+                "耐嚼"
+              ],
+              "price": 39.9,
+              "stock": 62,
+              "rating": 4.7,
+              "description": "川香麻辣，肉香浓郁，越嚼越香。"
+            }
+          ],
+          "toolResults": [
+            {
+              "toolId": "query_products",
+              "output": {
+                "products": [
+                  {
+                    "id": "P003",
+                    "name": "麻辣牛肉脯",
+                    "category": "肉类零食",
+                    "tags": [
+                      "辣味",
+                      "高蛋白",
+                      "耐嚼"
+                    ],
+                    "price": 39.9,
+                    "stock": 62,
+                    "rating": 4.7,
+                    "description": "川香麻辣，肉香浓郁，越嚼越香。"
+                  }
+                ],
+                "filterFallback": false
+              }
+            }
+          ],
+          "mcpResults": [],
+          "skillResults": []
+        },
+        "output": {
+          "passed": true,
+          "risk_level": "low",
+          "issues": [],
+          "safe_reply": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？"
+        },
+        "startedAt": "2026-12-03T12:45:30.466Z",
+        "durationMs": 876,
+        "attempts": 1
+      }
+    ],
+    "risk": {
+      "passed": true,
+      "risk_level": "low",
+      "issues": [],
+      "safe_reply": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？"
+    }
+  },
+  {
     "id": "f4c68760-9562-439c-aab4-23a1b5834101",
     "caseId": "seed-价格-under-50",
     "passed": true,

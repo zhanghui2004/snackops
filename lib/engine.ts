@@ -214,7 +214,7 @@ export async function runAgent(userInput: string, options: RunOptions = {}): Pro
   let plan: Plan;
   try { plan = await buildPlan(userInput, skills, tools, planner, conversation.messages); }
   catch (error) {
-    if (recordMetric) await appendMetric({ id: crypto.randomUUID(), requestId, createdAt: new Date().toISOString(), success: false, latencyMs: Date.now() - runStarted, stepCount: 0, failedStep: "planner", sessionId });
+    if (recordMetric) await appendMetric({ id: crypto.randomUUID(), requestId, createdAt: new Date().toISOString(), success: false, latencyMs: Date.now() - runStarted, stepCount: 0, failedStep: "planner", sessionId, input: userInput, error: `Planner 阶段失败，无模型回复：${(error instanceof Error ? error.message : String(error) || "未记录具体错误").slice(0, 420)}` });
     throw error;
   }
   const trace: TraceItem[] = []; const ctx: Json = { userInput, toolResults: [], mcpResults: [], skillResults: [], history: conversation.messages.slice(-8), experiments: [] };
@@ -266,7 +266,7 @@ export async function runAgent(userInput: string, options: RunOptions = {}): Pro
     } catch (error) {
       if (attempts <= retryLimit) continue;
       trace.push({ ...step, status: "failed", input, output: { error: error instanceof Error ? error.message : String(error) }, startedAt: new Date(started).toISOString(), durationMs: Date.now() - started, attempts });
-      if (recordMetric) await appendMetric({ id: crypto.randomUUID(), requestId, createdAt: new Date().toISOString(), success: false, latencyMs: Date.now() - runStarted, stepCount: trace.length, failedStep: step.capability, sessionId, experiments: ctx.experiments });
+      if (recordMetric) await appendMetric({ id: crypto.randomUUID(), requestId, createdAt: new Date().toISOString(), success: false, latencyMs: Date.now() - runStarted, stepCount: trace.length, failedStep: step.capability, sessionId, input: userInput, error: (error instanceof Error ? error.message : String(error)).slice(0, 500), experiments: ctx.experiments });
       throw Object.assign(new Error(`步骤 ${step.capability} 执行失败（已重试 ${attempts - 1} 次）`), { trace, cause: error, sessionId });
     }
   }

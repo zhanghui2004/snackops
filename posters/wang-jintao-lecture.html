@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>弘扬教育家精神 · 王金涛专题讲座</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1664px;
+      overflow: hidden;
+      background: #0c61d6;
+    }
+    .poster {
+      width: 1080px;
+      height: 1664px;
+      padding: 46px 88px 34px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      background:
+        radial-gradient(80% 28% at 50% 0%, rgba(255,255,255,0.14), rgba(255,255,255,0) 68%),
+        linear-gradient(180deg, #1878ee 0%, #0e6adf 24%, #0c62d8 58%, #0a56d0 100%);
+      font-family: "Noto Sans SC", "微软雅黑", "Microsoft YaHei", sans-serif;
+      position: relative;
+    }
+    .corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255,255,255,0.88);
+    }
+    .corner.tl { top: 22px; left: 22px; border-right: 0; border-bottom: 0; }
+    .corner.tr { top: 22px; right: 22px; border-left: 0; border-bottom: 0; }
+    .corner.bl { bottom: 22px; left: 22px; border-right: 0; border-top: 0; }
+    .corner.br { bottom: 22px; right: 22px; border-left: 0; border-top: 0; }
+
+    .orgs {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+    .org { width: 280px; text-align: center; }
+    .badge {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge span {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "华文楷体", "楷体", serif;
+      font-size: 46px;
+      line-height: 1;
+    }
+    .org p {
+      font-size: 20px;
+      line-height: 1.45;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+    }
+
+    .kicker {
+      margin-top: 36px;
+      text-align: center;
+      font-family: "Noto Sans SC Medium", "Noto Sans SC", sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.62em;
+      padding-left: 0.62em;
+    }
+    .hero {
+      margin-top: 18px;
+      text-align: center;
+      font-family: "Noto Sans SC Black", "思源黑体 CN", sans-serif;
+      font-weight: normal;
+      font-size: 84px;
+      line-height: 1.28;
+    }
+    .hero .a {
+      display: block;
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+    }
+    .hero .b {
+      display: block;
+      letter-spacing: 0.05em;
+      padding-left: 0.05em;
+    }
+
+    .speaker {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 18px 34px 18px 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #1b8af8 0%, #0c74ef 100%);
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+    .avatar {
+      width: 188px;
+      height: 188px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: none;
+      border: 6px solid #fff;
+      background: #d5ebf8;
+      box-shadow: 0 8px 18px rgba(0, 36, 100, 0.22);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform: scale(1.08);
+      transform-origin: center 42%;
+      display: block;
+    }
+    .who {
+      font-family: "Noto Sans SC Black", "思源黑体 CN", sans-serif;
+      font-weight: normal;
+      font-size: 44px;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+    }
+    .role {
+      margin-top: 10px;
+      font-size: 24px;
+      line-height: 1.55;
+      letter-spacing: 0.03em;
+    }
+
+    .bio {
+      margin-top: 26px;
+      background: #e6f2ff;
+      color: #3a4654;
+      border-radius: 18px;
+      padding: 32px 36px 34px;
+      font-size: 25px;
+      line-height: 1.86;
+      text-align: justify;
+      letter-spacing: 0.01em;
+    }
+    .keep { white-space: nowrap; }
+
+    .meta {
+      margin-top: 30px;
+      text-align: center;
+      font-family: "Noto Sans SC Black", "思源黑体 CN", sans-serif;
+      font-weight: normal;
+      font-size: 34px;
+      line-height: 1.7;
+      letter-spacing: 0.04em;
+    }
+
+    .foot {
+      margin-top: auto;
+      padding: 12px 28px 8px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "华文行楷", "方正舒体", "楷体", cursive;
+      font-size: 58px;
+      color: #9fceff;
+      letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <i class="corner tl"></i>
+    <i class="corner tr"></i>
+    <i class="corner bl"></i>
+    <i class="corner br"></i>
+
+    <header class="orgs">
+      <div class="org">
+        <div class="badge"><span>教</span></div>
+        <p>湖北教育<br>高质量发展<br>研究中心</p>
+      </div>
+      <div class="org">
+        <div class="badge"><span>师</span></div>
+        <p>湖北教师<br>发展研究院</p>
+      </div>
+    </header>
+
+    <p class="kicker">专题讲座</p>
+    <h1 class="hero">
+      <span class="a">弘扬教育家精神</span>
+      <span class="b">躬耕实践立德树人</span>
+    </h1>
+
+    <section class="speaker">
+      <div class="avatar">
+        <img src="wang-jintao-portrait.png" alt="王金涛" />
+      </div>
+      <div>
+        <h2 class="who">主讲人：王金涛</h2>
+        <p class="role">教授 · 湖北教师发展研究院执行院长<br>湖北教育高质量发展研究中心执行主任</p>
+      </div>
+    </section>
+
+    <section class="bio">
+      王金涛，教授，湖北教育高质量发展研究中心<span class="keep">执行主任</span>、湖北教师发展研究院<span class="keep">执行院长</span>。长期在各类高层次教师培训项目中担任核心专家，作为教育部“国培计划”专家，频繁受邀在云南、河南、湖北、湖南等地的“万名校长培训计划”、骨干教师研修班、教育管理干部培训班中开展专题讲座与方案指导，授课以理论视野开阔、贴近一线实操而受到认可；同时，他是国家教育行业标准《教师数字素养》主要起草人，并入选教育部“国培计划”专家、教育部教师队伍建设专家指导委员会成员、教育部新时代名师名校长培养计划基地导师，兼任教育部师德师风建设基地（华南师范大学）学术委员会委员，受聘为湖北省人民政府第一届教育督导专家。
+    </section>
+
+    <section class="meta">
+      <p>专业方向：教育数字化、教师专业发展</p>
+      <p>工作单位：湖北教师发展研究院</p>
+    </section>
+
+    <footer class="foot">
+      <span>欢迎参加</span>
+      <span>一起讨论</span>
+    </footer>
+  </article>
+</body>
+</html>

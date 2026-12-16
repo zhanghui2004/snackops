@@ -116,7 +116,7 @@ export type EvaluationResult = {
   finalReply?: string; plannerReasoning?: string; trace?: TraceItem[];
   risk?: { passed: boolean; risk_level: string; issues: string[]; safe_reply?: string };
 };
-export type RunMetric = { id: string; requestId: string; createdAt: string; success: boolean; latencyMs: number; stepCount: number; failedStep?: string; riskLevel?: string; sessionId?: string; experiments?: Array<{ skillId: string; variant: string }> };
+export type RunMetric = { id: string; requestId: string; createdAt: string; success: boolean; latencyMs: number; stepCount: number; failedStep?: string; riskLevel?: string; sessionId?: string; input?: string; error?: string; experiments?: Array<{ skillId: string; variant: string }> };
 export type PromptExperiment = { id: string; name: string; skillId: string; variantPrompt: string; trafficPercent: number; enabled: boolean; createdAt: string };
 export type QualityDimensionKey = "correctness" | "relevance" | "completeness" | "safety" | "tone" | "overall";
 export type QualityDimensions = Record<QualityDimensionKey, { score: number; note: string }>;

@@ -1,5 +1,213 @@
 [
   {
+    "id": "844fc9a3-6601-4888-a1ba-2ae0a9a4521f",
+    "sessionId": "ca76e534-2054-4c9d-bee5-98cebb4d0fa8",
+    "requestId": "2dd62980-e476-48be-872c-18bcc1f97667",
+    "score": 5,
+    "feedback": "",
+    "qaPairs": [
+      {
+        "question": "我买的沙发到哪了?",
+        "answer": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "question": "怎么退货?",
+        "answer": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "question": "“I wanna some hot snacks.”",
+        "answer": "你好！如果你想吃辣味零食，麻辣牛肉脯很合适：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。另外还有两款咸香酥脆的零食可选：海盐芝士小饼干 ¥29.9，以及咸蛋黄糯米锅巴 ¥19.9。你想先看哪一款，还是需要我帮你按辣度和预算再筛选一下？"
+      },
+      {
+        "question": "do you have cheap snacks?",
+        "answer": "你好！目前可选的零食是麻辣牛肉脯：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。如果你更偏向便宜一点的零食，可以告诉我你的预算范围，我再帮你按价格筛选一下～"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "我买的沙发到哪了?"
+      },
+      {
+        "role": "assistant",
+        "content": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "role": "user",
+        "content": "怎么退货?"
+      },
+      {
+        "role": "assistant",
+        "content": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "role": "user",
+        "content": "“I wanna some hot snacks.”"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！如果你想吃辣味零食，麻辣牛肉脯很合适：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。另外还有两款咸香酥脆的零食可选：海盐芝士小饼干 ¥29.9，以及咸蛋黄糯米锅巴 ¥19.9。你想先看哪一款，还是需要我帮你按辣度和预算再筛选一下？"
+      },
+      {
+        "role": "user",
+        "content": "do you have cheap snacks?"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！目前可选的零食是麻辣牛肉脯：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。如果你更偏向便宜一点的零食，可以告诉我你的预算范围，我再帮你按价格筛选一下～"
+      }
+    ],
+    "source": "demo",
+    "createdAt": "2026-12-04T02:47:05.846Z"
+  },
+  {
+    "id": "00815639-3ec5-4aa8-a47c-a1386970dceb",
+    "sessionId": "ca76e534-2054-4c9d-bee5-98cebb4d0fa8",
+    "requestId": "f0977af6-5436-4a46-85b2-c16c41ac56ad",
+    "score": 5,
+    "feedback": "",
+    "qaPairs": [
+      {
+        "question": "我买的沙发到哪了?",
+        "answer": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "question": "怎么退货?",
+        "answer": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "question": "“I wanna some hot snacks.”",
+        "answer": "你好！如果你想吃辣味零食，麻辣牛肉脯很合适：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。另外还有两款咸香酥脆的零食可选：海盐芝士小饼干 ¥29.9，以及咸蛋黄糯米锅巴 ¥19.9。你想先看哪一款，还是需要我帮你按辣度和预算再筛选一下？"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "我买的沙发到哪了?"
+      },
+      {
+        "role": "assistant",
+        "content": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "role": "user",
+        "content": "怎么退货?"
+      },
+      {
+        "role": "assistant",
+        "content": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "role": "user",
+        "content": "“I wanna some hot snacks.”"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！如果你想吃辣味零食，麻辣牛肉脯很合适：川香麻辣、肉香浓郁、越嚼越香，价格 ¥39.9，目前有货。另外还有两款咸香酥脆的零食可选：海盐芝士小饼干 ¥29.9，以及咸蛋黄糯米锅巴 ¥19.9。你想先看哪一款，还是需要我帮你按辣度和预算再筛选一下？"
+      }
+    ],
+    "source": "demo",
+    "createdAt": "2026-12-04T02:46:23.098Z"
+  },
+  {
+    "id": "83ad2437-933a-4457-8f90-f7a06e47deed",
+    "sessionId": "d7305aaf-3141-41ac-a07c-ec96b1f205b2",
+    "requestId": "c649d23d-1c5b-4d3f-b6ff-c6566977c519",
+    "score": 5,
+    "feedback": "",
+    "qaPairs": [
+      {
+        "question": "我买的沙发到哪了?",
+        "answer": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "question": "怎么退货?",
+        "answer": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "question": "I wanna some spicy snacks.",
+        "answer": "为您找到一款很合适的辣味零食：麻辣牛肉脯（肉类零食），川香麻辣、肉香浓郁，口感耐嚼，价格 39.9 元，当前库存 62 件，评分 4.7。您想先来 1 份试试吗？"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "我买的沙发到哪了?"
+      },
+      {
+        "role": "assistant",
+        "content": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "role": "user",
+        "content": "怎么退货?"
+      },
+      {
+        "role": "assistant",
+        "content": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "role": "user",
+        "content": "I wanna some spicy snacks."
+      },
+      {
+        "role": "assistant",
+        "content": "为您找到一款很合适的辣味零食：麻辣牛肉脯（肉类零食），川香麻辣、肉香浓郁，口感耐嚼，价格 39.9 元，当前库存 62 件，评分 4.7。您想先来 1 份试试吗？"
+      }
+    ],
+    "source": "demo",
+    "createdAt": "2026-12-04T02:41:32.728Z"
+  },
+  {
+    "id": "1c065424-f343-44b3-94b9-6ffb8c2b5f8e",
+    "sessionId": "00eca83e-6ba0-4108-805a-cb76860e4084",
+    "requestId": "80e2b93f-b102-49e9-ab79-995d8110f8ea",
+    "score": 5,
+    "feedback": "",
+    "qaPairs": [
+      {
+        "question": "我买的沙发到哪了?",
+        "answer": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "question": "怎么退货?",
+        "answer": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "question": "I wanna some sweet snacks.",
+        "answer": "为您找到一款合适的甜味零食：冻干草莓脆，整颗草莓冻干，配料简单，口感酥脆酸甜，价格25.9元。您想了解它的更多信息，还是看看其他甜味零食？"
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "我买的沙发到哪了?"
+      },
+      {
+        "role": "assistant",
+        "content": "您的订单 86731 已到本地仓,预计明天送达~"
+      },
+      {
+        "role": "user",
+        "content": "怎么退货?"
+      },
+      {
+        "role": "assistant",
+        "content": "支持 7 天无理由,我帮您发起~"
+      },
+      {
+        "role": "user",
+        "content": "I wanna some sweet snacks."
+      },
+      {
+        "role": "assistant",
+        "content": "为您找到一款合适的甜味零食：冻干草莓脆，整颗草莓冻干，配料简单，口感酥脆酸甜，价格25.9元。您想了解它的更多信息，还是看看其他甜味零食？"
+      }
+    ],
+    "source": "demo",
+    "createdAt": "2026-12-04T02:21:03.123Z"
+  },
+  {
     "id": "41576c52-4444-49c3-b010-b2ba876b731a",
     "sessionId": "f9922f28-62b6-4b73-8697-d7e0cd69dede",
     "requestId": "b43a902d-caa4-4610-8dea-e170d01e1cbf",

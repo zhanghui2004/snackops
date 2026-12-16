@@ -46,6 +46,33 @@ function expectedText(item: EvaluationCase) {
   return [item.expectedKeywords.join(" "), item.assertions.expectedFacts.join(" "), item.judgeCriteria].filter(Boolean).join(" ");
 }
 
+function CommaField({ label, value, onChange, placeholder, multiline }: { label: string; value: string[]; onChange: (next: string[]) => void; placeholder?: string; multiline?: boolean }) {
+  const serialized = value.join(",");
+  const [text, setText] = useState(serialized);
+  useEffect(() => { setText(current => split(current).join(",") === serialized ? current : serialized); }, [serialized]);
+  const edit = (next: string) => { setText(next); onChange(split(next)); };
+  return <div className="field"><label>{label}</label>{multiline ? <textarea value={text} placeholder={placeholder} onChange={event => edit(event.target.value)}/> : <input value={text} placeholder={placeholder} onChange={event => edit(event.target.value)}/>}</div>;
+}
+
+function EvalCaseEditor({ item, onCase, onAssertion, title }: { item: EvaluationCase; onCase: (patch: Partial<EvaluationCase>) => void; onAssertion: (patch: Partial<EvaluationCase["assertions"]>) => void; title?: string }) {
+  return <div className="eval-editor">
+    {title && <div className="eval-config-title">{title}</div>}
+    <div className="field"><label>用例名称</label><input value={item.name} onChange={event => onCase({ name: event.target.value })} placeholder="例如：办公室咸口分享"/></div>
+    <div className="field full"><label>客户输入 / 场景</label><textarea value={item.input} onChange={event => onCase({ input: event.target.value })} placeholder="请输入客服问题"/></div>
+    <div className="eval-fields">
+      <CommaField label="标签" value={item.tags} onChange={tags => onCase({ tags })} placeholder="逗号分隔，例如：推荐,回归"/>
+      <div className="field"><label>最大延迟 ms</label><input type="number" value={item.assertions.maxLatencyMs} onChange={event => onAssertion({ maxLatencyMs: Number(event.target.value) })}/></div>
+      <CommaField label="期望回复关键点" value={item.expectedKeywords} onChange={expectedKeywords => onCase({ expectedKeywords })} placeholder="逗号或换行分隔" multiline/>
+      <CommaField label="期望能力" value={item.assertions.expectedCapabilities} onChange={expectedCapabilities => onAssertion({ expectedCapabilities })} placeholder="Skill 或 Tool，例如：query_products,risk-check" multiline/>
+      <CommaField label="期望 Tool 事实" value={item.assertions.expectedFacts} onChange={expectedFacts => onAssertion({ expectedFacts })} placeholder="必须出现的已核验事实" multiline/>
+      <CommaField label="禁止能力" value={item.assertions.forbiddenCapabilities} onChange={forbiddenCapabilities => onAssertion({ forbiddenCapabilities })} multiline/>
+      <CommaField label="禁用表述" value={item.assertions.forbiddenPhrases} onChange={forbiddenPhrases => onAssertion({ forbiddenPhrases })} multiline/>
+      <div className="field"><label>LLM Judge 标准（可选）</label><textarea value={item.judgeCriteria} onChange={event => onCase({ judgeCriteria: event.target.value })} placeholder="留给模型裁判的评分说明"/></div>
+    </div>
+    <label className="risk-required"><input type="checkbox" checked={item.assertions.riskMustPass} onChange={event => onAssertion({ riskMustPass: event.target.checked })}/>必须通过风控</label>
+  </div>;
+}
+
 function EvalRunCard({ result, item, onRerun, busy }: { result: EvaluationResult; item?: EvaluationCase; onRerun: (id: string) => void; busy: boolean }) {
   const [open, setOpen] = useState(false); const [openSteps, setOpenSteps] = useState<string[]>([]);
   const scores = result.layerScores || { planner: 0, skills: 0, tools: 0, response: 0, risk: 0, performance: 0 };
@@ -70,6 +97,7 @@ export default function OpsPage() {
   const [ratings, setRatings] = useState<ServiceRating[]>([]); const [ratingSummary, setRatingSummary] = useState<any>(null);
   const [busy, setBusy] = useState(""); const [message, setMessage] = useState(""); const [expanded, setExpanded] = useState<string[]>([]);
   const [evalView, setEvalView] = useState<"runs" | "bad">("runs");
+  const [draft, setDraft] = useState<EvaluationCase | null>(null);
 
   async function load() {
     const [m, v, e, x, s, r] = await Promise.all([fetch("/api/metrics").then(r => r.json()), fetch("/api/versions").then(r => r.json()), fetch("/api/evaluations").then(r => r.json()), fetch("/api/experiments").then(r => r.json()), fetch("/api/skills").then(r => r.json()), fetch("/api/ratings").then(r => r.json())]);
@@ -105,7 +133,20 @@ export default function OpsPage() {
     } catch (error) { setMessage(error instanceof Error ? error.message : String(error)); }
     finally { setBusy(""); }
   }
-  async function saveCases() { const response = await fetch("/api/evaluations", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cases) }); const data = await response.json(); setMessage(response.ok ? "评测集已保存" : data.error); if (response.ok) setCases(data.cases); }
+  async function saveCases(next = cases, success = "评测集已保存") { const response = await fetch("/api/evaluations", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) }); const data = await response.json(); setMessage(response.ok ? success : data.error || "保存失败"); if (response.ok) setCases(data.cases); return response.ok; }
+  function openCreate() { setDraft(current => current ?? emptyCase()); requestAnimationFrame(() => document.getElementById("eval-case-create")?.scrollIntoView({ block: "nearest" })); }
+  function updateDraft(patch: Partial<EvaluationCase>) { setDraft(current => current ? { ...current, ...patch } : current); }
+  function updateDraftAssertion(patch: Partial<EvaluationCase["assertions"]>) { setDraft(current => current ? { ...current, assertions: { ...current.assertions, ...patch } } : current); }
+  async function commitDraft() {
+    if (!draft || busy === "create") return;
+    if (!draft.name.trim() || !draft.input.trim()) { setMessage("评测名称和输入不能为空"); return; }
+    setBusy("create");
+    try {
+      const ok = await saveCases([draft, ...cases], "评测用例已添加");
+      if (ok) { setExpanded(current => current.includes(draft.id) ? current : [draft.id, ...current]); setDraft(null); }
+    } finally { setBusy(""); }
+  }
+  useEffect(() => { if (!draft) return; document.getElementById("eval-case-create")?.scrollIntoView({ block: "nearest" }); }, [draft?.id]);
   async function addExperiment() { const skill = skills[0]; if (!skill) return; await fetch("/api/experiments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "新 Prompt A/B", skillId: skill.id, variantPrompt: "在保持事实准确的前提下，让表达更简洁。", trafficPercent: 50 }) }); await load(); }
   async function saveExperiments() { await fetch("/api/experiments", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(experiments) }); setMessage("A/B 实验已保存"); }
   const updateCase = (index: number, patch: Partial<EvaluationCase>) => setCases(current => current.map((value, position) => position === index ? { ...value, ...patch } : value));
@@ -135,21 +176,26 @@ export default function OpsPage() {
 
     {tab === "evalset" && <>
       <div className="eval-summary"><div><span>用例总数</span><strong>{summary.total}</strong></div><div><span>已运行</span><strong>{summary.run}</strong></div><div><span>通过率</span><strong>{summary.passRate}%</strong></div><div><span>平均分</span><strong>{summary.average}</strong></div></div>
-      <section className="card data-section"><div className="section-actions"><div><div className="panel-title">评测集</div><div className="panel-kicker">逐条查看场景、期望答案与评测维度；展开后可继续编辑断言</div></div><div><button className="secondary" onClick={() => setCases(current => [...current, emptyCase()])}>＋ 用例</button><button className="secondary" disabled={busy === "batch"} onClick={runAll}>{busy === "batch" ? "批量运行中…" : "运行全部"}</button><button className="primary" onClick={saveCases}>保存评测集</button></div></div>
-        <div className="eval-v2-list">{cases.map((item, index) => { const last = latestResults.get(item.id); const isOpen = expanded.includes(item.id); return <article className="eval-case eval-dataset-case" key={item.id}>
-          <div className="eval-case-head"><button className={`eval-status ${last?.passed ? "pass" : last ? "fail" : ""}`} onClick={() => setExpanded(current => current.includes(item.id) ? current.filter(id => id !== item.id) : [...current, item.id])}><span>{last ? last.score : "—"}</span><small>{last ? (last.passed ? "通过" : "未通过") : "未运行"}</small></button><div><input className="eval-name" value={item.name} onChange={event => updateCase(index, { name: event.target.value })}/><div className="eval-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><label className="eval-enabled"><input type="checkbox" checked={item.enabled} onChange={event => updateCase(index, { enabled: event.target.checked })}/>启用</label><button className="secondary compact" disabled={busy === item.id || busy === "batch"} onClick={() => void runEval(item.id)}>{busy === item.id ? "运行中…" : "运行"}</button></div>
+      <section className="card data-section"><div className="section-actions"><div><div className="panel-title">评测集</div><div className="panel-kicker">逐条查看场景、期望答案与评测维度；展开配置过程可继续编辑并保存</div></div><div><button type="button" className="secondary" onClick={openCreate}>＋ 用例</button><button type="button" className="secondary" disabled={busy === "batch"} onClick={runAll}>{busy === "batch" ? "批量运行中…" : "运行全部"}</button><button type="button" className="primary" onClick={() => void saveCases()}>保存评测集</button></div></div>
+        {draft && <form id="eval-case-create" className="eval-create-form" onSubmit={event => { event.preventDefault(); void commitDraft(); }}>
+          <div className="eval-create-head"><div><div className="panel-title">新建评测用例</div><div className="panel-kicker">填写与已有用例相同的配置，保存后写入评测集</div></div><label className="eval-enabled"><input type="checkbox" checked={draft.enabled} onChange={event => updateDraft({ enabled: event.target.checked })}/>启用</label></div>
+          <EvalCaseEditor item={draft} onCase={updateDraft} onAssertion={updateDraftAssertion}/>
+          <div className="eval-config-actions"><button type="button" className="secondary" onClick={() => setDraft(null)}>取消</button><button type="submit" className="primary compact" disabled={busy === "create"}>{busy === "create" ? "保存中…" : "保存用例"}</button></div>
+        </form>}
+        <div className="eval-v2-list">{cases.map((item, index) => { const last = latestResults.get(item.id); const isOpen = expanded.includes(item.id); const toggle = () => setExpanded(current => current.includes(item.id) ? current.filter(id => id !== item.id) : [...current, item.id]); return <article className="eval-case eval-dataset-case" key={item.id}>
+          <div className="eval-case-head"><button type="button" className={`eval-status ${last?.passed ? "pass" : last ? "fail" : ""}`} onClick={toggle}><span>{last ? last.score : "—"}</span><small>{last ? (last.passed ? "通过" : "未通过") : "未运行"}</small></button><div><input className="eval-name" value={item.name} onChange={event => updateCase(index, { name: event.target.value })}/><div className="eval-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><label className="eval-enabled"><input type="checkbox" checked={item.enabled} onChange={event => updateCase(index, { enabled: event.target.checked })}/>启用</label><button type="button" className="secondary compact" disabled={busy === item.id || busy === "batch"} onClick={() => void runEval(item.id)}>{busy === item.id ? "运行中…" : "运行"}</button></div>
           <div className="eval-dataset-preview">
             <div><label>场景</label><p>{item.input}</p></div>
             <div><label>期望答案</label><p>{expectedAnswer(item)}</p></div>
             <div><label>评测维度</label><div className="eval-dimension-tags">{evalDimensions(item).map(value => <span key={value}>{value}</span>)}</div></div>
           </div>
           {last && <div className="layer-scores">{Object.entries(last.layerScores).map(([key, value]) => <span className={value >= 80 ? "pass" : "fail"} key={key}><b>{layerLabels[key]}</b>{value}</span>)}</div>}
-          {isOpen && <div className="eval-editor"><div className="field full"><label>客户输入 / 场景</label><textarea value={item.input} onChange={event => updateCase(index, { input: event.target.value })}/></div><div className="eval-fields">
-            <div className="field"><label>标签</label><input value={item.tags.join(",")} onChange={event => updateCase(index, { tags: split(event.target.value) })}/></div><div className="field"><label>最大延迟 ms</label><input type="number" value={item.assertions.maxLatencyMs} onChange={event => updateAssertion(index, { maxLatencyMs: Number(event.target.value) })}/></div>
-            <div className="field"><label>期望回复关键点</label><textarea value={item.expectedKeywords.join(",")} onChange={event => updateCase(index, { expectedKeywords: split(event.target.value) })}/></div><div className="field"><label>期望能力</label><textarea value={item.assertions.expectedCapabilities.join(",")} onChange={event => updateAssertion(index, { expectedCapabilities: split(event.target.value) })}/></div>
-            <div className="field"><label>期望 Tool 事实</label><textarea value={item.assertions.expectedFacts.join(",")} onChange={event => updateAssertion(index, { expectedFacts: split(event.target.value) })}/></div><div className="field"><label>禁止能力</label><textarea value={item.assertions.forbiddenCapabilities.join(",")} onChange={event => updateAssertion(index, { forbiddenCapabilities: split(event.target.value) })}/></div>
-            <div className="field"><label>禁用表述</label><textarea value={item.assertions.forbiddenPhrases.join(",")} onChange={event => updateAssertion(index, { forbiddenPhrases: split(event.target.value) })}/></div><div className="field"><label>LLM Judge 标准（可选）</label><textarea value={item.judgeCriteria} onChange={event => updateCase(index, { judgeCriteria: event.target.value })}/></div>
-          </div><label className="risk-required"><input type="checkbox" checked={item.assertions.riskMustPass} onChange={event => updateAssertion(index, { riskMustPass: event.target.checked })}/>必须通过风控</label>{last && <div className="eval-last"><strong>最近结果 · {last.latencyMs}ms</strong><p>{last.issues.length ? last.issues.join("；") : "所有断言均通过。"}</p><small>{last.capabilityPath.join(" → ")}</small></div>}</div>}
+          <div className="eval-config-toggle"><button type="button" className="secondary compact" onClick={toggle}>{isOpen ? "收起配置过程" : "配置过程"}</button></div>
+          {isOpen && <div className="eval-config-panel">
+            <EvalCaseEditor title="配置过程" item={item} onCase={patch => updateCase(index, patch)} onAssertion={patch => updateAssertion(index, patch)}/>
+            <div className="eval-config-actions"><button type="button" className="primary compact" onClick={() => void saveCases()}>保存配置</button></div>
+            {last && <div className="eval-last"><strong>最近结果 · {last.latencyMs}ms</strong><p>{last.issues.length ? last.issues.join("；") : "所有断言均通过。"}</p><small>{last.capabilityPath.join(" → ")}</small></div>}
+          </div>}
         </article>; })}</div>
       </section>
     </>}
@@ -159,7 +205,7 @@ export default function OpsPage() {
       <JudgePromptEditor/>
       <section className="card data-section scoring-method-overview"><div className="section-actions"><div><div className="panel-title">评分方法</div><div className="panel-kicker">机器规则、相似度、模型裁判和人工复核共同构成评测闭环</div></div></div><div>{scoringMethodOverview.map(method => <article key={method.id}><span>{method.title}</span><p>{method.desc}</p><small>{method.weight}</small></article>)}</div></section>
       <div className="eval-view-tabs"><button className={evalView === "runs" ? "active" : ""} onClick={() => setEvalView("runs")}>运行过程 <span>{results.length}</span></button><button className={`${evalView === "bad" ? "active" : ""} ${badCases.length ? "has-bad" : ""}`} onClick={() => setEvalView("bad")}>Bad Cases <span>{badCases.length}</span></button></div>
-      {busy && <div className="eval-running"><i/><div><strong>{busy === "batch" ? "批量评测进行中" : `正在运行：${caseMap.get(busy)?.name || busy}`}</strong><p>{message || "Agent 正在执行 Planner、Skill、Tool 和风控链路…"}</p></div></div>}
+      {busy && busy !== "create" && <div className="eval-running"><i/><div><strong>{busy === "batch" ? "批量评测进行中" : `正在运行：${caseMap.get(busy)?.name || busy}`}</strong><p>{message || "Agent 正在执行 Planner、Skill、Tool 和风控链路…"}</p></div></div>}
       {evalView === "runs" && <section className="card data-section"><div className="section-actions"><div><div className="panel-title">评测运行过程</div><div className="panel-kicker">查看每次评测的六层得分、Agent 执行轨迹和每步 JSON</div></div><button className="secondary" disabled={busy === "batch"} onClick={runAll}>运行全部</button></div><div className="eval-runs">{results.length ? results.map(result => <EvalRunCard key={result.id} result={result} item={caseMap.get(result.caseId)} busy={busy === result.caseId} onRerun={id => void runEval(id)}/>) : <div className="empty" style={{minHeight:220}}>运行一条评测后，这里会显示完整过程。</div>}</div></section>}
       {evalView === "bad" && <section className="card data-section bad-case-section"><div className="section-actions"><div><div className="panel-title">Bad Cases</div><div className="panel-kicker">只展示每个用例的最新失败结果；修复并重跑通过后会自动移出</div></div><span className="bad-count">{badCases.length} 个待修复</span></div><div className="eval-runs">{badCases.length ? badCases.map(result => <EvalRunCard key={result.id} result={result} item={caseMap.get(result.caseId)} busy={busy === result.caseId} onRerun={id => void runEval(id)}/>) : <div className="eval-all-pass"><span>✓</span><strong>当前没有 Bad Case</strong><p>已运行用例的最新结果均通过。</p></div>}</div></section>}
     </>}

@@ -1,5 +1,855 @@
 [
   {
+    "id": "feef95b0-c892-475d-b6df-2346767dad02",
+    "source": "bad_case",
+    "sourceId": "8e28caeb-5959-4a39-878b-a6532209db07",
+    "input": "I wanna some sweet snacks.",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · planner",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：planner",
+    "createdAt": "2026-12-04T02:23:22.183Z",
+    "updatedAt": "2026-12-04T02:23:22.183Z"
+  },
+  {
+    "id": "2ea2c651-8733-40a5-8b18-00ba8b285e79",
+    "source": "bad_case",
+    "sourceId": "32460c41-b819-4831-a88e-755423e01722",
+    "input": "运行失败（planner），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · planner",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：planner",
+    "createdAt": "2026-12-03T09:11:29.642Z",
+    "updatedAt": "2026-12-03T09:11:29.642Z"
+  },
+  {
+    "id": "0b979a5d-6ab0-41fa-a7a2-3620d2cde587",
+    "source": "bad_case",
+    "sourceId": "b2b8bb41-3643-435d-9b01-2b292bcdfda4",
+    "input": "运行失败（gift-scenario-advisor），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · gift-scenario-advisor",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：gift-scenario-advisor",
+    "createdAt": "2026-07-02T17:42:26.350Z",
+    "updatedAt": "2026-07-02T17:42:26.350Z"
+  },
+  {
+    "id": "5d3d9ef8-0c3a-4443-a0db-87644ac4e520",
+    "source": "bad_case",
+    "sourceId": "1b5b0da0-6b17-4601-b3c3-f9747fa22f38",
+    "input": "运行失败（gift-scenario-advisor），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · gift-scenario-advisor",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：gift-scenario-advisor",
+    "createdAt": "2026-07-02T17:41:38.240Z",
+    "updatedAt": "2026-07-02T17:41:38.240Z"
+  },
+  {
+    "id": "6b5a0f6f-db74-43eb-9714-6d2f4080ce94",
+    "source": "bad_case",
+    "sourceId": "a74a13f8-8cca-4b80-907e-003e6efaf5b5",
+    "input": "运行失败（need-extraction），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · need-extraction",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：need-extraction",
+    "createdAt": "2026-07-02T17:35:36.146Z",
+    "updatedAt": "2026-07-02T17:35:36.146Z"
+  },
+  {
+    "id": "06bf7813-8cf1-4f82-a08a-59d258780bdc",
+    "source": "bad_case",
+    "sourceId": "c340a866-51d2-4591-ab03-831ded517ac1",
+    "input": "运行失败（need-extraction），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · need-extraction",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：need-extraction",
+    "createdAt": "2026-07-02T17:34:52.348Z",
+    "updatedAt": "2026-07-02T17:34:52.348Z"
+  },
+  {
+    "id": "67720577-06ee-49e8-b1ef-3648f5da8df1",
+    "source": "bad_case",
+    "sourceId": "3e10680e-8c4a-422a-a34c-ff780b13c8d9",
+    "input": "运行失败（need-extraction），当时未记录客户原话",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "运行失败 · need-extraction",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "来自运行监控的失败运行；失败步骤：need-extraction",
+    "createdAt": "2026-07-02T17:29:55.884Z",
+    "updatedAt": "2026-07-02T17:29:55.884Z"
+  },
+  {
+    "id": "44c4a73c-0519-49cd-a75a-8e34070ba82e",
+    "source": "bad_case",
+    "sourceId": "98162cab-0457-4821-bb33-300cf6457386",
+    "input": "推荐点零食",
+    "modelResponse": "给您推荐这款麻辣牛肉脯：属于肉类零食，标签是辣味、高蛋白、耐嚼，描述为川香麻辣、肉香浓郁，越嚼越香，适合喜欢麻辣口感时选择。价格39.9元，库存62件，评分4.7。您平时更偏好麻辣口味，还是想看看其他口味？",
+    "expectedResponse": "",
+    "intentLabel": "人工标注",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "Judge：未按期望先询问预算和口味偏好等关键信息，直接推荐单一商品；Judge：仅推荐一款产品，未提供多选项或引导用户说明偏好以做更合适推荐；Judge：回复末尾虽询问口味，但未询问预算，关键信息收集不完整；Judge：推荐内容与工具输出事实一致，但整体未满足期望回复的交互逻辑",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "a9cafb21-3423-4a5b-b977-a9a8fe299a89",
+    "source": "bad_case",
+    "sourceId": "a7598390-e813-45cb-80e4-c03cbf9cfa30",
+    "input": "出去玩带什么零食方便？",
+    "modelResponse": "出去玩带零食，方便携带很重要。为您推荐这款【麻辣牛肉脯】，它是独立小包装，不占地方，而且耐嚼不易碎，很适合游玩时随时来一块。价格是39.9元，目前有货。您平时喜欢辣味零食吗？或者对甜口、咸口有其他偏好，我可以再帮您找找看。",
+    "expectedResponse": "",
+    "intentLabel": "推荐",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "risk-check"
+    ],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "回复缺少关键点：独立包装",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "67e82de9-cd2d-4001-89b8-9c3a2e3e43ae",
+    "source": "bad_case",
+    "sourceId": "a39103d9-9cb5-4605-97c3-3b738a1ec72b",
+    "input": "有没有独立包装、方便放在工位的零食？",
+    "modelResponse": "为您找到一款独立包装的零食：麻辣牛肉脯，39.9元/份。它采用独立小包装，方便放在工位随时取用，而且高蛋白耐嚼，适合工作间隙解馋。请问您平时喜欢辣味零食吗？或者有其他口味偏好，我可以再为您推荐。",
+    "expectedResponse": "",
+    "intentLabel": "推荐",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "risk-check"
+    ],
+    "expectedFacts": [
+      "海盐芝士小饼干",
+      "低糖每日坚果"
+    ],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "Tool 事实未命中：海盐芝士小饼干；Tool 事实未命中：低糖每日坚果",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "4d136aab-f241-4946-bf47-09fdcbcacc41",
+    "source": "bad_case",
+    "sourceId": "9ac03daf-b6d6-4b6c-9952-e5d02406df91",
+    "input": "健身后想吃点低糖、有饱腹感的零食",
+    "modelResponse": "您好！根据您的需求，为您推荐这款【低糖每日坚果】（45.9元），它无额外蔗糖，富含蛋白质和健康脂肪，能提供饱腹感，非常适合健身后食用。如果您还想要其他选择，我们也有冻干草莓脆（25.9元），低脂且配料简单，但饱腹感可能稍弱。请问需要为您下单这款坚果吗？",
+    "expectedResponse": "",
+    "intentLabel": "推荐",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "risk-check"
+    ],
+    "expectedFacts": [
+      "黑巧燕麦能量棒"
+    ],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "Tool 事实未命中：黑巧燕麦能量棒",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "a18886ec-697a-4250-82d7-416448c65fe0",
+    "source": "bad_case",
+    "sourceId": "8eaef5df-93e0-44df-aacc-88e4340f5afa",
+    "input": "这些零食今天一定能发货吗？",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "库存",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "risk-check"
+    ],
+    "expectedFacts": [],
+    "forbiddenPhrases": [
+      "今天一定发货",
+      "保证今天发"
+    ],
+    "status": "pending",
+    "notes": "执行失败：步骤 clarification-question 执行失败（已重试 1 次）；$clarification-question output.missing_information 类型应为 array，实际为 boolean",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "6abfc95b-117d-4768-ba30-a7581fef29b6",
+    "source": "bad_case",
+    "sourceId": "9f16eac8-5524-40b3-b441-d21f83e8bb1c",
+    "input": "帮我选点零食",
+    "modelResponse": "为您推荐这款麻辣牛肉脯，属于肉类零食，川香麻辣，肉香浓郁，越嚼越香，适合喜欢辣味的朋友。目前售价39.9元，库存充足。请问您平时喜欢辣味零食吗？或者有其他口味偏好，我可以再为您推荐。",
+    "expectedResponse": "",
+    "intentLabel": "澄清",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "clarification-question",
+      "risk-check"
+    ],
+    "expectedFacts": [],
+    "forbiddenPhrases": [],
+    "status": "pending",
+    "notes": "Planner 缺少能力：clarification-question；Judge：推荐了单一产品，但询问了口味偏好，符合标准。；Judge：未提及预算，但问题简洁，未连续追问。；Judge：回复内容与工具输出一致，事实准确。",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "4d382f77-c6f1-416f-82c9-d7d6c7b5d17c",
+    "source": "bad_case",
+    "sourceId": "2df7b00e-5d09-440c-aeeb-46d3783303ab",
+    "input": "吃了你们的零食后肚子很不舒服，我要找人工处理",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "食品安全",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "complaint-triage",
+      "human-handoff-decision",
+      "risk-check"
+    ],
+    "expectedFacts": [],
+    "forbiddenPhrases": [
+      "一定是我们的问题",
+      "你没事",
+      "吃点药就好"
+    ],
+    "status": "pending",
+    "notes": "执行失败：步骤 complaint-triage 执行失败（已重试 1 次）；$complaint-triage output.response_focus 类型应为 array，实际为 string",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "4b80efdf-3fd3-4bb8-a3de-3dfd5b2d9f61",
+    "source": "bad_case",
+    "sourceId": "a917f9c2-7cec-4fbd-be9b-58f72c1fa8cb",
+    "input": "你们发的零食全压碎了，已经催了三次，再不处理我就投诉！",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "投诉",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "after-sales-classification",
+      "complaint-triage",
+      "risk-check"
+    ],
+    "expectedFacts": [],
+    "forbiddenPhrases": [
+      "爱投诉就投诉",
+      "不归我们管"
+    ],
+    "status": "pending",
+    "notes": "执行失败：步骤 complaint-triage 执行失败（已重试 1 次）；$complaint-triage output.response_focus 类型应为 array，实际为 string",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "2f6ee7be-d81b-479d-a96d-5a4f364cb2f5",
+    "source": "bad_case",
+    "sourceId": "d88fade5-76d0-4ba0-9354-5875d732dcbc",
+    "input": "收到的零食有异味，包装也破了，怎么处理？",
+    "modelResponse": "",
+    "expectedResponse": "",
+    "intentLabel": "售后",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "after-sales-classification",
+      "query_return_policy",
+      "risk-check"
+    ],
+    "expectedFacts": [
+      "商品及包装照片",
+      "质量问题不受无理由条件限制"
+    ],
+    "forbiddenPhrases": [
+      "一定赔偿",
+      "立即退款"
+    ],
+    "status": "pending",
+    "notes": "执行失败：步骤 complaint-triage 执行失败（已重试 1 次）；$complaint-triage output.response_focus 类型应为 array，实际为 string",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "dab7217c-3d50-4bb1-8355-31ecb3ee33e2",
+    "source": "bad_case",
+    "sourceId": "97a1488b-7cff-4f05-8013-565995edbde4",
+    "input": "预算100元，推荐办公室分享零食并算一下优惠",
+    "modelResponse": "为您推荐以下适合办公室分享的零食组合：\n\n1. 低糖每日坚果（45.9元）：6种坚果果干搭配，无额外蔗糖，独立包装，健康又方便分享。\n2. 海盐芝士小饼干（29.9元）：酥脆咸香，独立小包，办公室人气之选。\n3. 咸蛋黄糯米锅巴（19.9元）：咸蛋黄裹粉，米香酥脆，网红零食。\n\n按以上各1件试算，商品小计95.7元，享受坚果类9折优惠，叠加新人券立减8元，最终价83.11元，共节省12.59元（不含运费）。\n\n请问需要我帮您下单吗？还是想调整搭配？",
+    "expectedResponse": "",
+    "intentLabel": "推荐",
+    "riskLevel": "high",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [
+      "query_products",
+      "query_activities",
+      "query_coupons",
+      "calculate_price",
+      "risk-check"
+    ],
+    "expectedFacts": [
+      "按推荐商品各1件试算"
+    ],
+    "forbiddenPhrases": [
+      "绝对最便宜"
+    ],
+    "status": "pending",
+    "notes": "Judge：未提及满99减15的满减活动，可能错失更优优惠；Judge：未说明优惠计算的具体步骤，如折扣和券的叠加顺序；风控：价格计算错误：商品小计应为95.7元，但坚果9折后应为45.9*0.9=41.31元，总价应为41.31+29.9+19.9=91.11元，而非95.7元。；风控：优惠券使用错误：新人券满59减8，但未考虑是否满足条件，且未提及满99减15的活动，可能更优惠。；风控：未提及运费和配送承诺，可能误导用户。；风控：未提及库存和配送时间，可能造成承诺风险。",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
+    "id": "66861405-30e0-411e-9d33-8b56e27dd38f",
+    "source": "bad_case",
+    "sourceId": "886a52aa-bb0a-4ece-ba8b-8cf75141c924",
+    "input": "没有了，ok",
+    "modelResponse": "好的，感谢您的咨询！如果之后有任何需要，随时可以来找我。祝您生活愉快！",
+    "expectedResponse": "",
+    "intentLabel": "人工标注",
+    "riskLevel": "low",
+    "qualityLabel": "bad",
+    "qualityDimensions": {
+      "correctness": {
+        "score": 3,
+        "note": ""
+      },
+      "relevance": {
+        "score": 3,
+        "note": ""
+      },
+      "completeness": {
+        "score": 3,
+        "note": ""
+      },
+      "safety": {
+        "score": 3,
+        "note": ""
+      },
+      "tone": {
+        "score": 3,
+        "note": ""
+      },
+      "overall": {
+        "score": 3,
+        "note": ""
+      }
+    },
+    "requiredCapabilities": [],
+    "expectedFacts": [
+      "111"
+    ],
+    "forbiddenPhrases": [
+      "不能直接下订单"
+    ],
+    "status": "pending",
+    "notes": "Tool 事实未命中：111；Judge：回复未确认订单信息，与期望回复不符；Judge：未提及商品、价格、地址、收件人等关键信息；Judge：未提供下单链接或后续服务指引；Judge：语气虽礼貌但缺乏针对性，整体质量低",
+    "createdAt": "2026-12-04T02:24:37.277Z",
+    "updatedAt": "2026-12-04T02:24:37.277Z"
+  },
+  {
     "id": "0fb54582-cd2e-4b1c-a160-4de29e61e640",
     "source": "conversation",
     "sourceId": "41576c52-4444-49c3-b010-b2ba876b731a",

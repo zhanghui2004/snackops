@@ -1,5 +1,153 @@
 [
   {
+    "id": "318acc80-0ce1-4fe1-af65-2290012cf99c",
+    "requestId": "4e63c8bc-3da9-433d-bef6-173422c3e553",
+    "createdAt": "2026-12-16T10:02:46.672Z",
+    "success": true,
+    "latencyMs": 7578,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "3347384f-739d-455b-bfdc-07550a9c826d",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "control"
+      }
+    ]
+  },
+  {
+    "id": "4fcea5bf-2d3c-4924-8504-473f045d68f5",
+    "requestId": "9872454d-8ca1-41ca-bef8-e530ec2845ad",
+    "createdAt": "2026-12-16T10:01:58.542Z",
+    "success": true,
+    "latencyMs": 9899,
+    "stepCount": 10,
+    "riskLevel": "low",
+    "sessionId": "c69a81ed-ca39-4e33-88bb-0e01631613ba",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "control"
+      }
+    ]
+  },
+  {
+    "id": "b000a867-0f2e-48ea-8cb7-540fff4024d4",
+    "requestId": "2dd62980-e476-48be-872c-18bcc1f97667",
+    "createdAt": "2026-12-04T02:46:53.230Z",
+    "success": true,
+    "latencyMs": 5534,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "ca76e534-2054-4c9d-bee5-98cebb4d0fa8",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "variant"
+      }
+    ]
+  },
+  {
+    "id": "19ee2042-d494-426c-8f1b-007eb1dafde4",
+    "requestId": "f0977af6-5436-4a46-85b2-c16c41ac56ad",
+    "createdAt": "2026-12-04T02:46:17.809Z",
+    "success": true,
+    "latencyMs": 5822,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "ca76e534-2054-4c9d-bee5-98cebb4d0fa8",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "control"
+      }
+    ]
+  },
+  {
+    "id": "9b3b5c85-b0e2-4083-a588-7df9068bd11e",
+    "requestId": "c649d23d-1c5b-4d3f-b6ff-c6566977c519",
+    "createdAt": "2026-12-04T02:41:21.258Z",
+    "success": true,
+    "latencyMs": 6142,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "d7305aaf-3141-41ac-a07c-ec96b1f205b2",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "variant"
+      }
+    ]
+  },
+  {
+    "id": "8e28caeb-5959-4a39-878b-a6532209db07",
+    "requestId": "7b900994-99a4-407c-a2d4-3510682070ed",
+    "createdAt": "2026-12-04T02:23:22.183Z",
+    "success": false,
+    "latencyMs": 24294,
+    "stepCount": 0,
+    "failedStep": "planner",
+    "sessionId": "00eca83e-6ba0-4108-805a-cb76860e4084"
+  },
+  {
+    "id": "22fb8083-fe2b-421e-918a-d6dee10b547d",
+    "requestId": "80e2b93f-b102-49e9-ab79-995d8110f8ea",
+    "createdAt": "2026-12-04T02:20:58.316Z",
+    "success": true,
+    "latencyMs": 5992,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "00eca83e-6ba0-4108-805a-cb76860e4084",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "control"
+      }
+    ]
+  },
+  {
+    "id": "57f51502-a974-4c91-9b17-15d2ef38cee8",
+    "requestId": "917797d2-4345-4585-8fe9-dff4711cb8f8",
+    "createdAt": "2026-12-04T02:17:28.828Z",
+    "success": true,
+    "latencyMs": 6648,
+    "stepCount": 6,
+    "riskLevel": "low",
+    "sessionId": "bd617480-d8e9-4584-801b-2499b063d993",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "control"
+      }
+    ]
+  },
+  {
+    "id": "568ccc6f-886b-448c-94e4-cf488bb2e1e6",
+    "requestId": "d9a4d23e-af83-4365-9c52-bbfe59eceaf9",
+    "createdAt": "2026-12-03T09:23:33.083Z",
+    "success": true,
+    "latencyMs": 7654,
+    "stepCount": 10,
+    "riskLevel": "low",
+    "sessionId": "e210cec4-4c5a-4701-824c-6b892935697a",
+    "experiments": [
+      {
+        "skillId": "need-extraction",
+        "variant": "variant"
+      }
+    ]
+  },
+  {
+    "id": "32460c41-b819-4831-a88e-755423e01722",
+    "requestId": "20004cc3-85b7-4768-96c3-ad86ac676db2",
+    "createdAt": "2026-12-03T09:11:29.642Z",
+    "success": false,
+    "latencyMs": 9,
+    "stepCount": 0,
+    "failedStep": "planner",
+    "sessionId": "ed3d29f8-ea47-4389-8475-f5d9b9d6634f"
+  },
+  {
     "id": "895e49a6-6aff-4cbd-a110-e0cc6eebc6b1",
     "requestId": "218d2a3d-527b-4e5e-819c-47aaaaac4170",
     "createdAt": "2026-08-11T13:46:08.152Z",
