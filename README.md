@@ -29,7 +29,7 @@ DEMO_DAILY_QUOTA_PER_IP=40
 
 - 顶部显示演示横幅；管理配置写操作默认 403。
 - `/api/run` 等模型接口按 IP 限流与日额度。
-- 访客入口：`/demo`。完整国内部署步骤见 [DEPLOY-CN.md](./DEPLOY-CN.md)（Zeabur / Sealos + Dockerfile）。
+- 访客入口：`/demo`。国内部署首选 [腾讯云轻量](./DEPLOY-CN-TENCENT.md)；备选 [Zeabur / Sealos](./DEPLOY-CN.md)（均用根目录 Dockerfile）。
 
 ## 数据与规则
 
