@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enforceDemoQuota } from "@/lib/demo-guard";
 import { judgeEvaluation, runAgent } from "@/lib/engine";
 import { mergeEvaluationSeeds } from "@/lib/eval-seeds";
 import { appendEvaluationResult, getEvaluationCases, getEvaluationResults, saveEvaluationCases } from "@/lib/store";
@@ -200,6 +201,8 @@ export async function PUT(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const limited = enforceDemoQuota(req, 1);
+  if (limited) return limited;
   const { caseId } = await req.json();
   const item = mergeEvaluationSeeds((await getEvaluationCases()).map(value => normalizeCase(value))).find(value => value.id === caseId);
   if (!item) return NextResponse.json({ error: "评测用例不存在" }, { status: 404 });

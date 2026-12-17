@@ -1,0 +1,8 @@
+{
+  "builds": [
+    {
+      "type": "dockerfile",
+      "dockerfile": "Dockerfile"
+    }
+  ]
+}
