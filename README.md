@@ -8,7 +8,28 @@ cp .env.example .env.local
 npm run dev
 ```
 
-打开 `http://localhost:3000`。必须在 `.env.local` 填写 OpenAI 或兼容 API 配置，5 个 Skill 始终调用真实模型；未配置或调用失败时会直接返回错误，不生成模拟结果。
+打开 `http://localhost:3000`。必须在 `.env.local` 填写模型 API 配置（国内推荐 DeepSeek），Skill 始终调用真实模型；未配置或调用失败时会直接返回错误，不生成模拟结果。
+
+### 模型 Key（仅服务端）
+
+- 在 `.env.local` / 托管平台环境变量中设置 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY`。
+- **不要**使用 `NEXT_PUBLIC_*` 暴露密钥；浏览器与静态资源拿不到 Key。
+- 国内演示优先：`AI_BASE_URL=https://api.deepseek.com/v1`、`AI_MODEL=deepseek-chat`。
+
+### 公开演示模式
+
+托管给访客试用时建议：
+
+```bash
+DEMO_MODE=true
+DEMO_READ_ONLY=true
+DEMO_RATE_LIMIT_PER_MIN=8
+DEMO_DAILY_QUOTA_PER_IP=40
+```
+
+- 顶部显示演示横幅；管理配置写操作默认 403。
+- `/api/run` 等模型接口按 IP 限流与日额度。
+- 访客入口：`/demo`。国内部署首选 [腾讯云轻量](./DEPLOY-CN-TENCENT.md)；备选 [Zeabur / Sealos](./DEPLOY-CN.md)（均用根目录 Dockerfile）。
 
 ## 数据与规则
 

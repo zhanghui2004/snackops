@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { enforceDemoQuota } from "@/lib/demo-guard";
 import { generatePromptSuggestion } from "@/lib/engine";
 import { getAnnotations, getEvaluationResults, getServiceRatings } from "@/lib/store";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
+  const limited = enforceDemoQuota(req, 1);
+  if (limited) return limited;
   try {
     const payload = await req.json().catch(() => ({}));
     const [annotations, results, ratings] = await Promise.all([getAnnotations(), getEvaluationResults(), getServiceRatings()]);

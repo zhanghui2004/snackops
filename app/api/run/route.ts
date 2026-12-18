@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { enforceDemoQuota } from "@/lib/demo-guard";
 import { runAgent } from "@/lib/engine";
 export const runtime = "nodejs";
 export async function POST(req: Request) {
+  const limited = enforceDemoQuota(req, 1);
+  if (limited) return limited;
   try {
     const { input, sessionId, retryLimit } = await req.json();
     if (!input?.trim()) return NextResponse.json({ error: "请输入客服问题" }, { status: 400 });

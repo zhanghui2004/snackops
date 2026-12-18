@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
+import { enforceDemoQuota } from "@/lib/demo-guard";
 import { testPlanner } from "@/lib/engine";
 import type { PlannerConfig } from "@/lib/types";
 
 export const runtime = "nodejs";
 export async function POST(req: Request) {
+  const limited = enforceDemoQuota(req, 1);
+  if (limited) return limited;
   try {
     const { planner, input } = await req.json() as { planner: PlannerConfig; input: string };
     return NextResponse.json({ plan: await testPlanner(planner, input) });

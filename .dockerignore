@@ -1,0 +1,17 @@
+node_modules
+.next
+.next-dev
+.next-build
+.git
+.gitignore
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+exports
+posters
+docs
+VIBE_CODING_PROMPT.md
+start-snackops.ps1
