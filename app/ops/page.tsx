@@ -6,11 +6,12 @@ import AnnotationWorkspace from "@/components/AnnotationWorkspace";
 import HumanReviewWorkspace from "@/components/HumanReviewWorkspace";
 import ImprovementCenter from "@/components/ImprovementCenter";
 import JudgePromptEditor from "@/components/JudgePromptEditor";
+import { createId } from "@/lib/id";
 import type { EvaluationCase, EvaluationResult, PromptExperiment, ServiceRating, Skill, VersionSnapshot } from "@/lib/types";
 
 const split = (value: string) => value.split(/[,，\n]/).map(item => item.trim()).filter(Boolean);
 const emptyCase = (): EvaluationCase => ({
-  id: crypto.randomUUID(), name: "新评测用例", input: "请输入客服问题", expectedKeywords: [], enabled: true, tags: [], judgeCriteria: "",
+  id: createId(), name: "新评测用例", input: "请输入客服问题", expectedKeywords: [], enabled: true, tags: [], judgeCriteria: "",
   assertions: { expectedCapabilities: [], forbiddenCapabilities: [], expectedFacts: [], forbiddenPhrases: [], riskMustPass: true, maxLatencyMs: 30000 }
 });
 const layerLabels: Record<string, string> = { planner: "Planner", skills: "Skill", tools: "Tool", response: "回复", risk: "风控", performance: "性能" };

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createId } from "@/lib/id";
 import type { AnnotationRecord } from "@/lib/types";
 
 const split = (value: string) => value.split(/[,，\n]/).map(item => item.trim()).filter(Boolean);
 const defaultQualityDimensions = () => ({ correctness: { score: 3, note: "" }, relevance: { score: 3, note: "" }, completeness: { score: 3, note: "" }, safety: { score: 3, note: "" }, tone: { score: 3, note: "" }, overall: { score: 3, note: "" } });
-const blank = (): AnnotationRecord => { const now = new Date().toISOString(); return { id: crypto.randomUUID(), source: "manual", input: "", modelResponse: "", expectedResponse: "", intentLabel: "", riskLevel: "low", qualityLabel: "uncertain", qualityDimensions: defaultQualityDimensions(), requiredCapabilities: [], expectedFacts: [], forbiddenPhrases: [], status: "pending", notes: "", createdAt: now, updatedAt: now }; };
+const blank = (): AnnotationRecord => { const now = new Date().toISOString(); return { id: createId(), source: "manual", input: "", modelResponse: "", expectedResponse: "", intentLabel: "", riskLevel: "low", qualityLabel: "uncertain", qualityDimensions: defaultQualityDimensions(), requiredCapabilities: [], expectedFacts: [], forbiddenPhrases: [], status: "pending", notes: "", createdAt: now, updatedAt: now }; };
 const statusLabel = { pending: "待标注", annotated: "已标注", approved: "已审核", rejected: "已驳回" } as const;
 const sourceLabel = { manual: "手工", bad_case: "Bad Case", conversation: "会话" } as const;
 const dimensionLabels = { correctness: "正确性", relevance: "相关性", completeness: "完整性", safety: "安全性", tone: "语气", overall: "整体质量" } as const;

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { createId } from "@/lib/id";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
 
@@ -39,7 +40,7 @@ export default function DemoPage() {
     const content = value.trim();
     if (!content || typing) return;
     if (ratingTimerRef.current) clearTimeout(ratingTimerRef.current);
-    setMessages(current => [...current, { id: crypto.randomUUID(), role: "user", content }]);
+    setMessages(current => [...current, { id: createId(), role: "user", content }]);
     setInput(""); setTyping(true); setRatingDone(false); setRatingVisible(false);
     try {
       const [response] = await Promise.all([
@@ -50,10 +51,10 @@ export default function DemoPage() {
       if (!response.ok) throw new Error(data.error || "Agent 暂时无法回复");
       setSessionId(data.sessionId);
       setLastRequestId(data.requestId);
-      setMessages(current => [...current, { id: crypto.randomUUID(), role: "assistant", content: data.finalReply }]);
+      setMessages(current => [...current, { id: createId(), role: "assistant", content: data.finalReply }]);
       scheduleRating(data.finalReply);
     } catch (error) {
-      setMessages(current => [...current, { id: crypto.randomUUID(), role: "assistant", content: `抱歉，${error instanceof Error ? error.message : "服务暂时开了小差"}，请稍后再试。` }]);
+      setMessages(current => [...current, { id: createId(), role: "assistant", content: `抱歉，${error instanceof Error ? error.message : "服务暂时开了小差"}，请稍后再试。` }]);
     } finally { setTyping(false); }
   }
 
